@@ -1,0 +1,861 @@
+/* =========================================
+   EDUSPHERE USER PROFILE
+========================================= */
+
+.user-profile-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      circle at top left,
+      rgba(124, 58, 237, 0.18),
+      transparent 35%
+    ),
+    #f6f7fb;
+  color: #171725;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.user-profile-header {
+  height: 68px;
+  padding: 0 6%;
+  background: #ffffff;
+  border-bottom: 1px solid #e8e8ef;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.profile-brand {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  height: 100%;
+}
+
+.profile-brand-logo {
+  width: 190px;
+  height: 48px;
+  object-fit: contain;
+  object-position: left center;
+  display: block;
+}
+
+.profile-brand-text {
+  display: none;
+}
+
+.profile-brand-text span {
+  display: none;
+}
+
+/* =========================================
+   DASHBOARD BUTTON
+========================================= */
+
+.back-dashboard-btn {
+  border: none;
+  background: #f3efff;
+  color: #5b21b6;
+  padding: 10px 17px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+  transition: 0.2s ease;
+}
+
+.back-dashboard-btn:hover {
+  background: #e8ddff;
+  transform: translateY(-1px);
+}
+
+/* =========================================
+   MAIN CONTAINER
+========================================= */
+
+.user-profile-container {
+  width: min(1180px, 90%);
+  margin: 0 auto;
+  padding: 38px 0 60px;
+}
+
+/* =========================================
+   PROFILE HERO
+========================================= */
+
+.profile-hero {
+  background: linear-gradient(
+    135deg,
+    #5b21b6,
+    #7c3aed 55%,
+    #9333ea
+  );
+  border-radius: 24px;
+  padding: 32px;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 18px 45px rgba(91, 33, 182, 0.22);
+}
+
+.profile-hero::before {
+  content: "";
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  right: -80px;
+  top: -120px;
+}
+
+.profile-hero::after {
+  content: "";
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  right: 180px;
+  bottom: -120px;
+}
+
+.profile-avatar {
+  width: 92px;
+  height: 92px;
+  min-width: 92px;
+  border-radius: 50%;
+  background: white;
+  color: #6d28d9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 38px;
+  font-weight: 800;
+  border: 4px solid rgba(255, 255, 255, 0.4);
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.18);
+  position: relative;
+  z-index: 2;
+}
+
+.profile-hero-info {
+  position: relative;
+  z-index: 2;
+}
+
+.profile-label {
+  margin: 0 0 5px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  opacity: 0.75;
+  font-weight: 700;
+}
+
+.profile-hero-info h1 {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 800;
+}
+
+.profile-email {
+  margin: 8px 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.profile-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.14);
+  padding: 7px 12px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.logout-btn {
+  margin-left: auto;
+  position: relative;
+  z-index: 2;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  padding: 11px 16px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: 0.2s ease;
+}
+
+.logout-btn:hover {
+  background: white;
+  color: #6d28d9;
+}
+
+/* =========================================
+   SECTIONS
+========================================= */
+
+.profile-section {
+  margin-top: 28px;
+  background: white;
+  border: 1px solid #e9e8f0;
+  border-radius: 20px;
+  padding: 27px;
+  box-shadow:
+    0 8px 25px rgba(30, 25, 60, 0.05);
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+  color: #6d28d9;
+}
+
+.section-title > svg {
+  background: #f1eaff;
+  padding: 10px;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+}
+
+.section-title h2 {
+  margin: 0;
+  color: #1f1f2e;
+  font-size: 20px;
+}
+
+.section-title p {
+  margin: 4px 0 0;
+  color: #8a8a99;
+  font-size: 13px;
+}
+
+/* =========================================
+   PERSONAL INFORMATION
+========================================= */
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.info-card {
+  background: #fafaff;
+  border: 1px solid #eeeeF5;
+  border-radius: 14px;
+  padding: 17px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.info-icon {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  border-radius: 11px;
+  background: #eee7ff;
+  color: #6d28d9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.info-card span {
+  display: block;
+  color: #9292a1;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.info-card strong {
+  display: block;
+  color: #292938;
+  font-size: 14px;
+  word-break: break-word;
+}
+
+/* =========================================
+   STATISTICS
+========================================= */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.stat-card {
+  padding: 20px;
+  border-radius: 15px;
+  background: linear-gradient(
+    145deg,
+    #faf9ff,
+    #f5f0ff
+  );
+  border: 1px solid #eae3ff;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.stat-icon {
+  width: 45px;
+  height: 45px;
+  min-width: 45px;
+  border-radius: 12px;
+  background: #e9ddff;
+  color: #6d28d9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stat-card strong {
+  display: block;
+  font-size: 25px;
+  color: #2b174f;
+}
+
+.stat-card span {
+  display: block;
+  color: #858593;
+  font-size: 12px;
+  margin-top: 3px;
+}
+
+/* =========================================
+   CURRENT COURSE
+========================================= */
+
+.current-course-card {
+  border-radius: 17px;
+  padding: 23px;
+  background: linear-gradient(
+    135deg,
+    #faf7ff,
+    #f5f0ff
+  );
+  border: 1px solid #e6dcff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.course-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  flex: 1;
+}
+
+.course-icon {
+  width: 50px;
+  height: 50px;
+  min-width: 50px;
+  border-radius: 14px;
+  background: #6d28d9;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.course-label {
+  color: #8a7ca5;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  font-weight: 800;
+}
+
+.course-main h3 {
+  margin: 5px 0 14px;
+  font-size: 20px;
+  color: #281442;
+}
+
+.course-progress-info,
+.mini-progress-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #7e7e8d;
+  margin-bottom: 7px;
+}
+
+.course-progress-info strong,
+.mini-progress-info strong {
+  color: #6d28d9;
+}
+
+.progress-track {
+  height: 9px;
+  width: min(520px, 100%);
+  background: #e6e0f1;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    #6d28d9,
+    #a855f7
+  );
+  transition: width 0.5s ease;
+}
+
+.continue-course-btn {
+  border: none;
+  background: #6d28d9;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 11px;
+  cursor: pointer;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: 0.2s ease;
+}
+
+.continue-course-btn:hover {
+  background: #581c87;
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   COURSES
+========================================= */
+
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.course-profile-card {
+  border: 1px solid #ecebf2;
+  border-radius: 16px;
+  padding: 19px;
+  background: #fff;
+  transition: 0.2s ease;
+}
+
+.course-profile-card:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 12px 25px rgba(40, 20, 70, 0.08);
+  border-color: #d9c9ff;
+}
+
+.course-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.small-course-icon {
+  width: 37px;
+  height: 37px;
+  border-radius: 10px;
+  background: #eee6ff;
+  color: #6d28d9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.course-card-top span {
+  font-size: 11px;
+  font-weight: 700;
+  color: #7c3aed;
+}
+
+.course-profile-card h3 {
+  margin: 17px 0;
+  font-size: 17px;
+  color: #252532;
+}
+
+.mini-progress {
+  width: 100%;
+  height: 7px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #eeeef4;
+}
+
+.mini-progress div {
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    #7c3aed,
+    #a855f7
+  );
+  border-radius: inherit;
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.empty-profile-card {
+  text-align: center;
+  border: 1px dashed #d8d2e6;
+  border-radius: 16px;
+  padding: 40px 20px;
+  color: #888895;
+}
+
+.empty-profile-card svg {
+  color: #7c3aed;
+}
+
+.empty-profile-card h3 {
+  margin: 12px 0 5px;
+  color: #363642;
+}
+
+.empty-profile-card p {
+  margin: 0 0 18px;
+  font-size: 13px;
+}
+
+.empty-profile-card button {
+  border: none;
+  background: #6d28d9;
+  color: white;
+  padding: 11px 17px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+/* =========================================
+   SERVICES
+========================================= */
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.service-card {
+  border: 1px solid #e9e6f0;
+  background: #fafaff;
+  border-radius: 15px;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  cursor: pointer;
+  color: #6d28d9;
+  transition: 0.2s ease;
+}
+
+.service-card:hover {
+  background: #f3edff;
+  border-color: #d6c4ff;
+  transform: translateY(-2px);
+}
+
+.service-card div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.service-card strong {
+  color: #292938;
+  font-size: 15px;
+}
+
+.service-card span {
+  color: #858593;
+  font-size: 12px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.profile-footer {
+  text-align: center;
+  padding: 10px 20px 35px;
+  color: #92929e;
+  font-size: 12px;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .courses-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+@media (max-width: 700px) {
+
+  .user-profile-header {
+    padding: 0 4%;
+  }
+
+  .profile-brand-logo {
+    width: 160px;
+    height: 42px;
+  }
+
+  .user-profile-container {
+    width: 92%;
+    padding-top: 20px;
+  }
+
+  .profile-hero {
+    padding: 23px;
+    flex-wrap: wrap;
+  }
+
+  .profile-avatar {
+    width: 72px;
+    height: 72px;
+    min-width: 72px;
+    font-size: 28px;
+  }
+
+  .profile-hero-info h1 {
+    font-size: 25px;
+  }
+
+  .logout-btn {
+    margin-left: 0;
+  }
+
+  .info-grid,
+  .service-grid,
+  .courses-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .current-course-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .continue-course-btn {
+    width: 100%;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .profile-brand-logo {
+    width: 135px;
+    height: 38px;
+  }
+
+  .back-dashboard-btn {
+    padding: 9px;
+    font-size: 0;
+  }
+
+  .back-dashboard-btn svg {
+    margin: 0;
+  }
+
+  .profile-section {
+    padding: 19px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-hero {
+    gap: 15px;
+  }
+
+}
+
+/* Edusphere brand logo - matching the homepage */
+.user-profile-header .profile-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.user-profile-header .profile-brand-icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #7434ed, #9847f5);
+  color: #ffffff;
+  font-size: 27px;
+  font-weight: 800;
+  line-height: 1;
+  box-shadow: 0 5px 12px rgba(116, 52, 237, 0.2);
+}
+
+.user-profile-header .profile-brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.user-profile-header .profile-brand-text strong {
+  color: #281747;
+  font-size: 15px;
+  font-weight: 850;
+  letter-spacing: 2.5px;
+  line-height: 1.2;
+}
+
+.user-profile-header .profile-brand-text span {
+  color: #817493;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  line-height: 1.3;
+}
+
+/* Modern Continue Learning button */
+.user-profile-page .continue-learning-btn,
+.user-profile-page .current-learning .continue-learning-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #6d28d9, #9333ea);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 5px 14px rgba(109, 40, 217, 0.22);
+  transition: transform 0.2s ease, box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.user-profile-page .continue-learning-btn:hover,
+.user-profile-page .current-learning .continue-learning-btn:hover {
+  background: linear-gradient(135deg, #5b21b6, #7e22ce);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(109, 40, 217, 0.32);
+}
+
+.user-profile-page .continue-learning-btn:active,
+.user-profile-page .current-learning .continue-learning-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 3px 8px rgba(109, 40, 217, 0.2);
+}
+
+@media (max-width: 600px) {
+  .user-profile-page .continue-learning-btn,
+  .user-profile-page .current-learning .continue-learning-btn {
+    padding: 10px 16px;
+    font-size: 13px;
+  }
+}
+.profile-header-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 12px 5%;
+  background: #ffffff;
+}
+
+.profile-home-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border: 1px solid #e6d9ff;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #f5efff, #ffffff);
+  color: #6d28d9;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(109, 40, 217, 0.08);
+  transition: all 0.25s ease;
+}
+
+.profile-home-button:hover {
+  background: linear-gradient(135deg, #7c3aed, #9333ea);
+  color: #ffffff;
+  border-color: transparent;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(109, 40, 217, 0.22);
+}
+
+.profile-home-button .home-arrow {
+  transition: transform 0.25s ease;
+}
+
+.profile-home-button:hover .home-arrow {
+  transform: translateX(4px);
+}
+
+.profile-home-button:focus-visible {
+  outline: 3px solid #c4b5fd;
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .profile-header-actions {
+    padding: 12px 16px;
+  }
+
+  .profile-home-button {
+    padding: 10px 16px;
+  }
+}

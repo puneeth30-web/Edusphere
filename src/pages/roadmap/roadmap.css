@@ -1,0 +1,974 @@
+
+/* =====================================================
+   EDUSPHERE — PREMIUM LEARNING ROADMAP
+   Matching the white, lavender and purple home page
+   ===================================================== */
+
+.roadmap_wrapper {
+  --purple: #7138e8;
+  --purple-dark: #5828c4;
+  --purple-light: #f0eaff;
+  --lavender: #faf8ff;
+  --ink: #21183f;
+  --muted: #77718e;
+  --border: #e9e3f7;
+  --white: #ffffff;
+  --green: #0e9f6e;
+
+  min-height: 100vh;
+  width: 100%;
+  color: var(--ink);
+  background: var(--lavender) !important;
+  font-family: inherit;
+  overflow-x: hidden;
+}
+
+.roadmap_wrapper *,
+.roadmap_wrapper *::before,
+.roadmap_wrapper *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- Page header ---------- */
+
+.roadmap_wrapper header {
+  background: var(--white);
+  color: var(--ink);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 12px rgba(50, 30, 90, 0.03);
+}
+
+.roadmap_wrapper a {
+  color: var(--purple);
+  text-decoration: none;
+}
+
+.roadmap_wrapper a:hover {
+  color: var(--purple-dark);
+}
+
+/* ---------- Main content ---------- */
+
+.roadmap_wrapper .content {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 3rem 5%;
+  background: transparent;
+}
+
+/* ---------- Course title ---------- */
+
+.roadmap_wrapper .topic {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+  color: var(--ink);
+}
+
+.roadmap_wrapper .topic h1 {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -1.4px;
+  overflow-wrap: anywhere;
+}
+
+.roadmap_wrapper .topic h2 {
+  margin: 0;
+  color: var(--purple) !important;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+/* ---------- Weekly learning cards ---------- */
+
+.roadmap_wrapper .roadmap {
+  width: 100%;
+}
+
+.roadmap_wrapper .topic-bar {
+  position: relative;
+  z-index: 0;
+  width: 100%;
+  margin: 1.25rem 0;
+  padding: 1.75rem 5rem 1.75rem 1.75rem;
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--clr, var(--purple));
+  border-radius: 18px;
+  background: var(--white) !important;
+  color: var(--ink);
+  filter: none !important;
+  box-shadow: 0 5px 20px rgba(55, 35, 100, 0.045);
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease,
+    border-color 0.22s ease;
+}
+
+.roadmap_wrapper .topic-bar::after {
+  display: none !important;
+  content: none !important;
+}
+
+.roadmap_wrapper .topic-bar:hover {
+  transform: translateY(-3px);
+  border-color: #d9cbff;
+  border-left-color: var(--clr, var(--purple));
+  box-shadow: 0 12px 30px rgba(91, 53, 175, 0.1);
+}
+
+.roadmap_wrapper .topic-bar-title {
+  display: block;
+  min-width: 0;
+}
+
+/* Week number */
+
+.roadmap_wrapper .topic-bar .week {
+  position: static;
+  display: block;
+  margin: 0 0 0.55rem;
+  color: var(--purple) !important;
+  font-size: 0.9rem;
+  font-weight: 750 !important;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* IMPORTANT:
+   The JSX sets the weekly title inline to white.
+   Override it so titles remain visible on white cards. */
+
+.roadmap_wrapper .topic-bar .topic-bar-title h2 {
+  margin: 0;
+  padding: 0;
+  color: var(--ink) !important;
+  font-size: clamp(1.1rem, 2vw, 1.45rem);
+  font-weight: 700 !important;
+  line-height: 1.5;
+  text-transform: none !important;
+  overflow-wrap: anywhere;
+}
+
+.roadmap_wrapper .topic-bar .topic-bar-title h3 {
+  color: var(--purple) !important;
+}
+
+/* ---------- Expand and collapse button ---------- */
+
+.roadmap_wrapper .plus {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  right: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid #eee7ff;
+  border-radius: 13px;
+  background: var(--purple-light);
+  color: var(--purple);
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.roadmap_wrapper .plus:hover {
+  background: #e6d9ff;
+  box-shadow: 0 4px 12px rgba(113, 56, 232, 0.12);
+}
+
+.roadmap_wrapper .plus svg {
+  width: 27px;
+  height: 27px;
+  color: var(--purple) !important;
+}
+
+/* ---------- Expanded subtopics section ---------- */
+
+.roadmap_wrapper .subtopics {
+  width: 100%;
+  margin-top: 1.25rem;
+  overflow: hidden;
+  transition: 0.25s ease;
+}
+
+/* ---------- Individual lesson cards ---------- */
+
+.roadmap_wrapper .subtopic {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+  width: 100%;
+  margin: 1rem 0;
+  padding: 2rem 1.75rem 2rem 6.25rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 0 4px 16px rgba(55, 35, 100, 0.035);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.roadmap_wrapper .subtopic::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  background: var(--purple-light);
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+.roadmap_wrapper .subtopic:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 24px rgba(91, 53, 175, 0.08);
+}
+
+/* Lesson number */
+
+.roadmap_wrapper .subtopic .number {
+  position: absolute;
+  top: 1.5rem;
+  left: 1.4rem;
+  margin: 0;
+  color: transparent;
+  font-size: 3.2rem;
+  font-weight: 850;
+  line-height: 1.1;
+  -webkit-text-stroke: 1px #bca8ef;
+  pointer-events: none;
+}
+
+/* Lesson details */
+
+.roadmap_wrapper .subtopic .detail {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  max-width: 100%;
+  color: var(--ink);
+}
+
+.roadmap_wrapper .subtopic .detail h3 {
+  margin: 0 0 0.75rem;
+  padding-right: 0;
+  color: var(--ink);
+  font-size: 1.15rem;
+  font-weight: 750 !important;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.roadmap_wrapper .subtopic .detail p {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+.roadmap_wrapper .subtopic .time {
+  position: static;
+  display: inline-block;
+  margin: 0 0 0.75rem;
+  color: var(--purple);
+  font-size: 0.85rem;
+  font-weight: 700;
+  transform: none;
+}
+
+/* Difficulty control */
+
+.roadmap_wrapper .hardness {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 0.75rem;
+  width: max-content;
+  color: var(--purple);
+  font-size: 0.78rem;
+  text-decoration: underline;
+  cursor: pointer;
+  opacity: 0.8;
+}
+
+.roadmap_wrapper .hardness:hover {
+  opacity: 1;
+}
+
+/* ---------- Lesson buttons ---------- */
+
+.roadmap_wrapper .subtopic .buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 0.7rem;
+  min-width: 150px;
+}
+
+.roadmap_wrapper .subtopic .buttons button {
+  width: 100%;
+  min-height: 43px;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--purple);
+  border-radius: 11px;
+  background: var(--white);
+  color: var(--purple);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.roadmap_wrapper .subtopic .buttons button:hover {
+  transform: translateY(-1px);
+  background: var(--purple);
+  color: var(--white);
+  box-shadow: 0 5px 14px rgba(113, 56, 232, 0.18);
+}
+
+.roadmap_wrapper .subtopic .buttons button.quizButton {
+  border-color: var(--purple);
+  background: var(--purple) !important;
+  color: var(--white) !important;
+}
+
+.roadmap_wrapper .subtopic .buttons button.quizButton:hover {
+  background: var(--purple-dark) !important;
+  border-color: var(--purple-dark);
+}
+
+.roadmap_wrapper .quiz_completed {
+  padding: 0.75rem 0;
+  color: var(--green);
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+/* ---------- Resource modal: readable AI content ---------- */
+
+/* Modal content itself */
+
+.roadmap_wrapper .res {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0 auto;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: #ffffff !important;
+  color: #302747 !important;
+  font-size: 1rem;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+  overflow-x: auto;
+  overflow-y: auto;
+}
+
+/* Resource heading */
+
+.roadmap_wrapper .res .res-heading {
+  margin: 0 0 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--purple) !important;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+/* Every Markdown element must be readable */
+
+.roadmap_wrapper .res,
+.roadmap_wrapper .res p,
+.roadmap_wrapper .res li,
+.roadmap_wrapper .res span,
+.roadmap_wrapper .res strong,
+.roadmap_wrapper .res em,
+.roadmap_wrapper .res blockquote,
+.roadmap_wrapper .res td,
+.roadmap_wrapper .res th {
+  color: #302747 !important;
+}
+
+.roadmap_wrapper .res p {
+  margin: 0.9rem 0;
+  font-size: 1rem;
+  line-height: 1.9;
+}
+
+.roadmap_wrapper .res h1,
+.roadmap_wrapper .res h2,
+.roadmap_wrapper .res h3,
+.roadmap_wrapper .res h4,
+.roadmap_wrapper .res h5,
+.roadmap_wrapper .res h6 {
+  margin: 1.6rem 0 0.75rem;
+  color: #21183f !important;
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+.roadmap_wrapper .res h1 {
+  font-size: 1.8rem;
+}
+
+.roadmap_wrapper .res h2 {
+  font-size: 1.5rem;
+}
+
+.roadmap_wrapper .res h3 {
+  font-size: 1.2rem;
+}
+
+.roadmap_wrapper .res ul,
+.roadmap_wrapper .res ol {
+  margin: 0.8rem 0;
+  padding-left: 1.7rem;
+  color: #302747 !important;
+}
+
+.roadmap_wrapper .res li {
+  margin: 0.45rem 0;
+  padding-left: 0.25rem;
+  line-height: 1.8;
+}
+
+.roadmap_wrapper .res li::marker {
+  color: var(--purple);
+}
+
+.roadmap_wrapper .res a {
+  color: var(--purple-dark) !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.roadmap_wrapper .res a:hover {
+  color: var(--purple) !important;
+}
+
+.roadmap_wrapper .res strong {
+  color: #21183f !important;
+  font-weight: 800;
+}
+
+.roadmap_wrapper .res blockquote {
+  margin: 1.25rem 0;
+  padding: 0.8rem 1.25rem;
+  border-left: 4px solid var(--purple);
+  border-radius: 0 10px 10px 0;
+  background: #f7f3ff;
+}
+
+.roadmap_wrapper .res hr {
+  margin: 1.5rem 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+/* Tables generated by Markdown */
+
+.roadmap_wrapper .res table {
+  width: 100%;
+  margin: 1.25rem 0;
+  border-collapse: collapse;
+  color: #302747 !important;
+  font-size: 0.92rem;
+}
+
+.roadmap_wrapper .res th,
+.roadmap_wrapper .res td {
+  padding: 0.8rem;
+  border: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.roadmap_wrapper .res th {
+  background: #f2ecff;
+  color: #21183f !important;
+  font-weight: 750;
+}
+
+.roadmap_wrapper .res tr:nth-child(even) {
+  background: #fcfaff;
+}
+
+/* Code snippets in generated content */
+
+.roadmap_wrapper .res pre {
+  max-width: 100%;
+  margin: 1rem 0;
+  padding: 1.2rem;
+  overflow-x: auto;
+  border: 1px solid #e6def7;
+  border-radius: 12px;
+  background: #f6f3fc !important;
+  color: #302747 !important;
+  white-space: pre;
+}
+
+.roadmap_wrapper .res pre code {
+  background: transparent !important;
+  color: #302747 !important;
+}
+
+.roadmap_wrapper .res :not(pre) > code {
+  padding: 0.15rem 0.4rem;
+  border-radius: 5px;
+  background: #f0eaff !important;
+  color: #5828c4 !important;
+  font-size: 0.9em;
+}
+
+/* ---------- AI resource / YouTube chooser ---------- */
+
+.roadmap_wrapper .resources {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  width: 100%;
+  min-height: 250px;
+  height: 100%;
+  margin: 0 auto;
+}
+
+.roadmap_wrapper .generativeFill,
+.roadmap_wrapper .databaseFill {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.roadmap_wrapper .resources button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+  min-height: 210px;
+  padding: 1.75rem;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: #ffffff;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 750;
+  line-height: 1.5;
+  cursor: pointer;
+  box-shadow: 0 5px 20px rgba(55, 35, 100, 0.05);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.roadmap_wrapper .resources button:hover {
+  transform: translateY(-3px);
+  border-color: #d4c2ff;
+  box-shadow: 0 12px 28px rgba(91, 53, 175, 0.1);
+}
+
+.roadmap_wrapper .resources button.primary {
+  border-color: var(--purple);
+  background: linear-gradient(140deg, #7d4cf0, #6330d4);
+  color: #ffffff;
+}
+
+.roadmap_wrapper .resources button.primary:hover {
+  background: linear-gradient(140deg, #6e3be3, #5425bd);
+  color: #ffffff;
+}
+
+.roadmap_wrapper .resources .icon {
+  display: block;
+  width: 48px;
+  height: 48px;
+  margin: 0 auto;
+  color: var(--purple);
+}
+
+.roadmap_wrapper .resources button.primary .icon {
+  color: #ffffff;
+}
+
+/* ---------- YouTube search ---------- */
+
+.roadmap_wrapper .search-container {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.roadmap_wrapper .search-title {
+  margin: 0 0 1.25rem;
+  color: var(--ink);
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.roadmap_wrapper .search-form {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.roadmap_wrapper .search-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  outline: none;
+  background: #ffffff;
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.roadmap_wrapper .search-input:focus {
+  border-color: var(--purple);
+  box-shadow: 0 0 0 3px rgba(113, 56, 232, 0.1);
+}
+
+.roadmap_wrapper .search-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.2rem;
+  border: 0;
+  border-radius: 11px;
+  background: var(--purple);
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.roadmap_wrapper .search-button:hover {
+  background: var(--purple-dark);
+}
+
+.roadmap_wrapper .search-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.roadmap_wrapper .course-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #ffffff;
+  color: var(--ink);
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(55, 35, 100, 0.04);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.roadmap_wrapper .course-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 22px rgba(91, 53, 175, 0.09);
+}
+
+.roadmap_wrapper .course-card h3 {
+  display: -webkit-box;
+  margin: 0 0 0.65rem;
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 750;
+  line-height: 1.5;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.roadmap_wrapper .course-card p {
+  display: -webkit-box;
+  margin: 0 0 0.9rem;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.65;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.roadmap_wrapper .video-thumbnail {
+  width: 100%;
+  margin-bottom: 0.9rem;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--purple-light);
+}
+
+.roadmap_wrapper .video-thumbnail img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.roadmap_wrapper .provider {
+  display: inline-block;
+  width: fit-content;
+  margin-top: auto;
+  padding: 0.35rem 0.7rem;
+  border-radius: 100px;
+  background: var(--purple-light);
+  color: var(--purple-dark);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.roadmap_wrapper .search-loading,
+.roadmap_wrapper .no-results {
+  padding: 1.25rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.roadmap_wrapper .search-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+}
+
+.roadmap_wrapper .spinner {
+  animation: roadmap-spin 1s linear infinite;
+}
+
+@keyframes roadmap-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Search errors ---------- */
+
+.roadmap_wrapper .error-message {
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid #ffd5dc;
+  border-radius: 12px;
+  background: #fff4f6;
+  color: #bd304c;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Certificate call-to-action ---------- */
+
+.roadmap_wrapper .content > div > button {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.roadmap_wrapper .content > div > button:hover {
+  transform: translateY(-2px);
+}
+
+/* ---------- Loader ---------- */
+
+.roadmap_wrapper .grecaptcha-badge {
+  visibility: hidden !important;
+}
+
+gen-search-widget {
+  display: none !important;
+}
+
+/* ---------- Tablet ---------- */
+
+@media (max-width: 900px) {
+  .roadmap_wrapper .content {
+    padding: 2.5rem 1.5rem;
+  }
+
+  .roadmap_wrapper .subtopic {
+    gap: 1rem;
+    padding: 1.5rem 1.25rem 2.5rem 5rem;
+  }
+
+  .roadmap_wrapper .subtopic .number {
+    left: 1rem;
+    font-size: 2.8rem;
+  }
+
+  .roadmap_wrapper .subtopic .buttons {
+    min-width: 125px;
+  }
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 600px) {
+  .roadmap_wrapper .content {
+    padding: 1.75rem 1rem;
+  }
+
+  .roadmap_wrapper .topic {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-bottom: 1.5rem;
+  }
+
+  .roadmap_wrapper .topic h1 {
+    font-size: 2rem;
+    letter-spacing: -0.7px;
+  }
+
+  .roadmap_wrapper .topic h2 {
+    font-size: 1rem;
+  }
+
+  .roadmap_wrapper .topic-bar {
+    margin: 1rem 0;
+    padding: 1.25rem 3.5rem 1.25rem 1rem;
+    border-left-width: 4px;
+    border-radius: 14px;
+  }
+
+  .roadmap_wrapper .topic-bar .topic-bar-title h2 {
+    font-size: 1.05rem;
+  }
+
+  .roadmap_wrapper .plus {
+    right: 0.65rem;
+    width: 38px;
+    height: 38px;
+  }
+
+  .roadmap_wrapper .plus svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  .roadmap_wrapper .subtopic {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.25rem 1rem 2.5rem;
+    border-radius: 14px;
+  }
+
+  .roadmap_wrapper .subtopic .number {
+    position: static;
+    font-size: 2rem;
+  }
+
+  .roadmap_wrapper .subtopic .detail h3 {
+    font-size: 1.05rem;
+  }
+
+  .roadmap_wrapper .subtopic .buttons {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .roadmap_wrapper .subtopic .buttons button {
+    min-height: 44px;
+  }
+
+  .roadmap_wrapper .resources {
+    flex-direction: column;
+  }
+
+  .roadmap_wrapper .generativeFill,
+  .roadmap_wrapper .databaseFill {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+
+  .roadmap_wrapper .resources button {
+    min-height: 150px;
+  }
+
+  .roadmap_wrapper .search-container {
+    padding: 0;
+  }
+
+  .roadmap_wrapper .search-form {
+    flex-direction: column;
+  }
+
+  .roadmap_wrapper .search-button {
+    width: 100%;
+  }
+
+  .roadmap_wrapper .search-results {
+    grid-template-columns: 1fr;
+  }
+
+  .roadmap_wrapper .res {
+    padding: 1.15rem;
+    border-radius: 12px;
+    font-size: 0.95rem;
+  }
+
+  .roadmap_wrapper .res h1 {
+    font-size: 1.5rem;
+  }
+
+  .roadmap_wrapper .res h2 {
+    font-size: 1.3rem;
+  }
+
+  .roadmap_wrapper .res h3 {
+    font-size: 1.1rem;
+  }
+
+  .roadmap_wrapper .res th,
+  .roadmap_wrapper .res td {
+    padding: 0.55rem;
+  }
+}
+
+/* ---------- Accessibility ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .roadmap_wrapper *,
+  .roadmap_wrapper *::before,
+  .roadmap_wrapper *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

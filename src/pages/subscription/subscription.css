@@ -1,0 +1,164 @@
+.subscription-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  background: linear-gradient(
+    135deg,
+    #111827,
+    #312e81,
+    #581c87
+  );
+  box-sizing: border-box;
+}
+
+.subscription-card {
+  width: 100%;
+  max-width: 650px;
+  padding: 45px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+  color: white;
+  text-align: center;
+}
+
+.subscription-header {
+  margin-bottom: 30px;
+}
+
+.subscription-badge {
+  display: inline-block;
+  padding: 8px 18px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.subscription-header h1 {
+  margin: 20px 0 12px;
+  font-size: 32px;
+}
+
+.subscription-header p {
+  color: #d1d5db;
+  line-height: 1.6;
+  font-size: 16px;
+}
+
+.course-features {
+  margin: 30px 0;
+  text-align: left;
+}
+
+.feature {
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: #e5e7eb;
+}
+
+.feature span {
+  display: inline-block;
+  margin-right: 12px;
+  color: #4ade80;
+  font-weight: bold;
+}
+
+.price-section {
+  margin: 35px 0;
+}
+
+.currency {
+  font-size: 28px;
+  vertical-align: top;
+}
+
+.price {
+  font-size: 55px;
+  font-weight: 800;
+}
+
+.price-label {
+  color: #cbd5e1;
+  margin-left: 8px;
+}
+
+.subscribe-button,
+.course-button {
+  width: 100%;
+  border: none;
+  padding: 16px;
+  border-radius: 12px;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  background: #ffffff;
+  color: #111827;
+  transition: transform 0.2s ease;
+}
+
+.subscribe-button:hover,
+.course-button:hover {
+  transform: translateY(-2px);
+}
+
+.subscribe-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.success-section {
+  padding: 20px 0;
+}
+
+.success-icon {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 15px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #22c55e;
+  color: white;
+  font-size: 30px;
+  font-weight: bold;
+}
+
+.success-section h2 {
+  margin-bottom: 10px;
+}
+
+.success-section p {
+  color: #d1d5db;
+  margin-bottom: 25px;
+}
+
+.subscription-message {
+  margin-top: 20px;
+  padding: 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #dbeafe;
+  font-size: 14px;
+  word-break: break-word;
+}
+
+@media (max-width: 600px) {
+  .subscription-card {
+    padding: 30px 22px;
+  }
+
+  .subscription-header h1 {
+    font-size: 26px;
+  }
+
+  .price {
+    font-size: 45px;
+  }
+}
