@@ -432,7 +432,7 @@ quizStats.numQues > 0 ? (
       try {
         // Using a public API key for demonstration
         // In production, you should use your own API key and store it securely
-        const API_KEY = 'AIzaSyDzqVEMy2rCl8NzFfIYaPVK1IezXAwyssM';
+        const API_KEY = "";
         const response = await axios.get(
           `https://www.googleapis.com/youtube/v3/search?part=snippet&maxResults=10&q=${encodeURIComponent(
             resourceParam.subtopic + " tutorial"
